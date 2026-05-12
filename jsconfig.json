@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "app/": ["./app/"],
+      "components/": ["./components/"],
+      "lib/": ["./lib/"],
+      "utils/": ["./utils/"]
+    }
+  },
+  "include": [
+    "app/**/*",
+    "components/**/*",
+    "lib/**/*",
+    "utils/**/*"
+  ]
+}

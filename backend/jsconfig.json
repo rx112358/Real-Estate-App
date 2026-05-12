@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "services/*": ["./src/services/*"],
+      "models/*": ["./src/models/*"],
+      "storage/*": ["./src/storage/*"],
+      "routes/*": ["./src/routes/*"],
+      "middleware/*": ["./src/middleware/*"],
+      "config/*": ["./config/*"]
+    }
+  },
+  "include": [
+    "app.js",
+    "server.js",
+    "src/**/*",
+    "config/**/*"
+  ]
+}
