@@ -313,7 +313,15 @@ export default function PropertiesPage({ params }) {
       <PropertyModal 
         property={selectedProperty} 
         isOpen={isModalOpen} 
-        onClose={handleCloseModal} 
+        onClose={handleCloseModal}
+        onPropertyUpdate={(updatedProperty) => {
+          // Update the selected property in the modal
+          setSelectedProperty(updatedProperty);
+          // Update in properties list
+          setProperties(properties.map(p => p.id === updatedProperty.id ? updatedProperty : p));
+          // Update in filtered properties list
+          setFilteredProperties(filteredProperties.map(p => p.id === updatedProperty.id ? updatedProperty : p));
+        }}
       />
 
       {/* Filter BottomSheet */}

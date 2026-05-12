@@ -37,8 +37,29 @@ export const PropertyCreateSchema = z.object({
 /**
  * Property Update Schema
  * Partial schema - allows updating specific fields
+ * Excludes location (from URL) and makes owner_id optional
  */
-export const PropertyUpdateSchema = PropertyCreateSchema.partial();
+export const PropertyUpdateSchema = z.object({
+  title: z.string().min(3).max(255).optional(),
+  price: z.number().int().positive().optional(),
+  distance: z.number().nonnegative().optional().nullable(),
+  furnishing: z.enum(['furnished', 'semi-furnished', 'unfurnished']).optional(),
+  propertyType: z.enum(['bachelor', 'family', 'studio']).optional(),
+  rooms: z.union([
+    z.string().regex(/^\d+(\.\d+)?$/),
+    z.number().positive()
+  ]).optional(),
+  gatedSociety: z.boolean().optional(),
+  amenities: z.array(z.string()).optional(),
+  securityDeposit: z.number().nonnegative().optional(),
+  description: z.string().max(1000).optional(),
+  notes: z.string().max(1000).optional(),
+  owner_id: z.union([z.string().min(1), z.number()]).transform(String).optional(),
+  pictures: z.array(z.string()).optional(),
+  lockedFields: z.object({
+    description: z.boolean().optional()
+  }).optional()
+});
 
 /**
  * Property Filter Schema

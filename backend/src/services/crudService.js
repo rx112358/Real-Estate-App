@@ -47,14 +47,25 @@ export class CRUDService {
 
   /**
    * Update an existing record
+   * Fetches the existing record and merges with the new data for partial updates
    */
   async update(id, data) {
     try {
-      this.validate(data);
-      const model = new this.Model(data);
+      // Get existing record to merge with new data
+      const existingData = await this.storage.read(this.channel, id);
+      
+      // Merge existing data with new data (new data takes precedence)
+      const mergedData = { ...existingData, ...data, id };
+      
+      // Validate the merged data
+      this.validate(mergedData);
+      
+      // Create model with merged data
+      const model = new this.Model(mergedData);
       model.id = id;
       model.updated_at = new Date().toISOString();
-      const result = await this.storage.update(this.channel, id, model.toJSON()); //
+      
+      const result = await this.storage.update(this.channel, id, model.toJSON());
       return result;
     } catch (error) {
       throw new Error(`Update operation failed: ${error.message}`);

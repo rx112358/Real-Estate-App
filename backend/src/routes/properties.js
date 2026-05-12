@@ -340,12 +340,13 @@ export const createPropertyRoutes = (storage) => {
       // Validate update data
       const validation = PropertyUpdateSchema.safeParse(propertyData);
       if (!validation.success) {
+        const errorDetails = validation.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join('; ');
         logger.warn('Property update validation failed', {
           location,
           propertyId,
-          errors: validation.error.errors
+          errors: errorDetails
         });
-        throw new ApiError('Invalid property data', 400, 'INVALID_PROPERTY_DATA');
+        throw new ApiError(`Invalid property data: ${errorDetails}`, 400, 'INVALID_PROPERTY_DATA');
       }
 
       logger.info('Property update started', { location, propertyId, userId: req.user?.id });
